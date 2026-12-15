@@ -85,8 +85,8 @@ def procesar_ventas_y_actualizar_stock(ventas_list: list[tuple], catalogo_dict:d
                     elif(stock_producto >= stock_venta and stock_venta > 0):
                         encontrado=True
                         porcentaje=porcentaje/100
-                        total: [float] = stock_venta*valor["precio"]
-                        total_final :[float] =total-(total*porcentaje)
+                        total: float = stock_venta*valor["precio"]
+                        total_final :float =total-(total*porcentaje)
                         importe_total_ventas+=total_final
                         print("[OK] Venta procesada: ", stock_venta, "x ", valor["nombre"], "(", id, ") -> ", total_final, "€")
                         stock_actualizado=stock_producto-stock_venta
